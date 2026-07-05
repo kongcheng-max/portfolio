@@ -1,0 +1,10 @@
+# SDD Progress Ledger
+Task 1: complete (commits 6aef0ab, scaffold Vite + React)
+Task 2: complete (commits 3635765, global CSS + design tokens)
+Task 3: complete (commits 2b35999, App shell + Navbar)
+Task 4: complete (commits c6487e0, Hero section)
+Task 5: complete (commits 9d8b4af, About section)
+Task 6: complete (commits 24889be, Projects section)
+Task 7: complete (commits a24e0ea, Strengths section)
+Task 8: complete (commits f06ccfe, Contact section)
+Task 9: complete (verification passed — build clean, dev server OK)

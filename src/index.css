@@ -115,3 +115,133 @@ img {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* ===== Project card GitHub link ===== */
+.project-card-link-group {
+  transition: color 300ms ease;
+}
+
+a:hover .project-card-link-group {
+  color: var(--accent);
+}
+
+a:hover .project-card-link-arrow {
+  transform: translate(2px, -2px);
+  transition: transform 300ms ease;
+}
+
+.project-card-link-arrow {
+  transition: transform 300ms ease;
+}
+
+/* ==========================================================================
+   Section Transitions — smooth bridges between panels
+   ========================================================================== */
+
+/* ---- Section divider bar ---- */
+.section-divider {
+  position: relative;
+  height: 1px;
+  background: var(--border-subtle);
+  overflow: visible;
+}
+
+.section-divider__glow {
+  --glow-color: var(--accent);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--glow-color) 20%,
+    var(--glow-color) 50%,
+    var(--glow-color) 80%,
+    transparent 100%
+  );
+  opacity: 0;
+  filter: blur(2px);
+  transition: opacity 1200ms ease;
+}
+
+.section-divider__glow.visible {
+  opacity: 0.5;
+}
+
+/* ---- Section edge fades ---- */
+.section-fade-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 160px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--bg-primary) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.section-fade-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(
+    to top,
+    transparent 0%,
+    var(--bg-primary) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---- Edge-glow accent line (activates on scroll) ---- */
+.section-edge-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent) 30%,
+    var(--accent) 50%,
+    var(--accent) 70%,
+    transparent 100%
+  );
+  opacity: 0;
+  filter: blur(1px);
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 800ms ease;
+}
+
+.section-edge-line.visible {
+  opacity: 0.35;
+}
+
+/* ---- Overlap gradient for dark sections ---- */
+.section-overlap-up {
+  position: relative;
+  margin-top: -1px;
+}
+
+.section-overlap-up::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(
+    to top,
+    var(--bg-secondary) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}

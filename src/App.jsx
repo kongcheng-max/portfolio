@@ -5,6 +5,7 @@ import AboutSection from './components/AboutSection'
 import ProjectsSection from './components/ProjectsSection'
 import StrengthsSection from './components/StrengthsSection'
 import ContactSection from './components/ContactSection'
+import SectionDivider from './components/SectionDivider'
 
 export default function App() {
   const observerRef = useRef(null)
@@ -33,9 +34,13 @@ export default function App() {
       <Navbar />
       <main>
         <HeroSection />
+        <SectionDivider />
         <AboutSection />
+        <SectionDivider />
         <ProjectsSection />
+        <SectionDivider />
         <StrengthsSection />
+        <SectionDivider />
         <ContactSection />
       </main>
     </>

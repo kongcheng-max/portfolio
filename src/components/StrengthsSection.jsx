@@ -16,7 +16,7 @@ const STRENGTHS = [
   },
   {
     title: '多模态应用',
-    desc: '视觉模型图片识别 + OCR 双引擎，支持 20+ 文档格式智能处理',
+    desc: '视觉模型图片识别 + OCR 双引擎，支持 10+ 文档格式智能处理，PWA 离线支持',
     icon: 'image',
   },
   {
@@ -26,7 +26,7 @@ const STRENGTHS = [
   },
   {
     title: '视觉设计',
-    desc: 'Gradio 自定义 CSS 主题，D3.js 知识图谱可视化，注重交互体验',
+    desc: 'Tailwind CSS v4 + Gradio 自定义主题，D3.js / G6 知识图谱可视化，Taro 跨端小程序，注重交互体验',
     icon: 'eye',
   },
 ]
@@ -66,10 +66,13 @@ export default function StrengthsSection() {
     <section
       id="strengths"
       style={{
+        position: 'relative',
         padding: 'var(--section-padding)',
         background: 'var(--bg-primary)',
       }}
     >
+      {/* Top edge — blend from previous section */}
+      <div className="section-fade-top" />
       <div className="container">
         <p className="section-label reveal">Strengths</p>
 
@@ -134,6 +137,20 @@ export default function StrengthsSection() {
           ))}
         </div>
       </div>
+
+      {/* Bottom fade — blend into contact section */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: '120px',
+          background: 'linear-gradient(to top, #000 0%, transparent 100%)',
+          pointerEvents: 'none',
+          zIndex: 1,
+        }}
+      />
     </section>
   )
 }

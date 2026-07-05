@@ -1,3 +1,5 @@
+import LiquidEther from './LiquidEther/LiquidEther'
+
 export default function HeroSection() {
   return (
     <section
@@ -12,20 +14,28 @@ export default function HeroSection() {
         background: '#000',
       }}
     >
-      {/* Ken Burns Background — abstract dark geometric gradient */}
+      {/* Background base — subtle dark gradient */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           background: `
-            radial-gradient(ellipse 80% 60% at 30% 40%, rgba(59,130,246,0.06) 0%, transparent 60%),
-            radial-gradient(ellipse 60% 50% at 70% 60%, rgba(59,130,246,0.04) 0%, transparent 50%),
-            radial-gradient(circle at 85% 15%, rgba(255,255,255,0.02) 0%, transparent 40%),
+            radial-gradient(ellipse 80% 60% at 30% 40%, rgba(59,130,246,0.04) 0%, transparent 60%),
+            radial-gradient(ellipse 60% 50% at 70% 60%, rgba(59,130,246,0.03) 0%, transparent 50%),
+            radial-gradient(circle at 85% 15%, rgba(255,255,255,0.015) 0%, transparent 40%),
             #000
           `,
           animation: 'kenBurns 20s ease-in-out infinite',
           willChange: 'transform',
         }}
+      />
+
+      {/* LiquidEther — animated fluid blobs */}
+      <LiquidEther
+        color="#3b82f6"
+        speed={24}
+        blobCount={4}
+        opacity={0.55}
       />
 
       {/* Vignette overlay */}
@@ -89,7 +99,7 @@ export default function HeroSection() {
               marginBottom: '48px',
             }}
           >
-            AI 应用开发 &nbsp;/&nbsp; 视觉设计 &nbsp;/&nbsp; 品牌设计
+            AI 应用开发 &nbsp;/&nbsp; 全栈工程 &nbsp;/&nbsp; 视觉设计
           </p>
         </div>
 
@@ -120,15 +130,15 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom fade line */}
+      {/* Bottom fade — smooth transition into next section */}
+      <div className="section-fade-bottom" />
+
+      {/* Accent edge line */}
       <div
+        className="section-edge-line visible"
         style={{
-          position: 'absolute',
+          top: 'auto',
           bottom: 0,
-          left: 0,
-          right: 0,
-          height: '1px',
-          background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent)',
         }}
       />
     </section>
